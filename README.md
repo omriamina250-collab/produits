@@ -19,3 +19,5 @@
 ## Notes
 - Beddel l'passwords fil `.env` 9bal ma tdeployi.
 - Ken port 80 mechghoul, beddel "80:80" l "8081:80" fil docker-compose.yml.
+
+Presentation: [docs/produits-presentation.pptx](docs/produits-presentation.pptx)
