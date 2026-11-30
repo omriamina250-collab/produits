@@ -1,0 +1,52 @@
+<main class="container">
+  <h1>Gestion des produits</h1>
+
+  @if (error()) {
+    <p class="error">{{ error() }}</p>
+  }
+
+  <div class="card">
+    <h2>{{ editingId === null ? 'Ajouter un produit' : 'Modifier le produit' }}</h2>
+    <div class="row">
+      <input placeholder="Nom" [(ngModel)]="form.name" name="name" />
+      <input type="number" step="0.01" placeholder="Prix" [(ngModel)]="form.price" name="price" />
+      <input type="number" placeholder="Quantité" [(ngModel)]="form.quantity" name="quantity" />
+      <button class="primary" (click)="save()">
+        {{ editingId === null ? 'Ajouter' : 'Enregistrer' }}
+      </button>
+      @if (editingId !== null) {
+        <button (click)="reset()">Annuler</button>
+      }
+    </div>
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>Nom</th>
+        <th>Prix</th>
+        <th>Quantité</th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (p of products(); track p.id) {
+        <tr>
+          <td>{{ p.id }}</td>
+          <td>{{ p.name }}</td>
+          <td>{{ p.price }}</td>
+          <td>{{ p.quantity }}</td>
+          <td class="actions">
+            <button (click)="edit(p)">Modifier</button>
+            <button class="danger" (click)="remove(p)">Supprimer</button>
+          </td>
+        </tr>
+      } @empty {
+        <tr>
+          <td colspan="5" class="empty">Aucun produit pour le moment.</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</main>
