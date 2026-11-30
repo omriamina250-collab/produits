@@ -5,7 +5,7 @@
     docker compose logs -f backend
 
 - Frontend: http://localhost
-- API:      http://localhost:8080/api/products
+- API:      http://localhost:8082/api/products
 
 ## Weqef
     docker compose down        # yebqa l'data
